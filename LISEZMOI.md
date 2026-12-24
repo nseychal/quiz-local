@@ -13,6 +13,7 @@ joueur répond depuis son téléphone. Écrit en Python, **sans aucune dépendan
 | `web/` | Pages du joueur et de l'animateur. |
 | `installer-vps.sh` | Installation sur un VPS Debian/Ubuntu (service systemd). |
 | `desinstaller-vps.sh` | Retire tout ce que l'installateur a créé. |
+| `render.yaml` | Déploiement sur Render. |
 
 ## Essayer sur son ordinateur
 
@@ -59,6 +60,18 @@ journalctl -u quiz-local -e          # journal
 sudo cat /etc/quiz-local/quiz-local.env   # retrouver le code animateur
 sudo bash quiz-local/desinstaller-vps.sh  # tout retirer
 ```
+
+## Héberger sur Render (sans serveur à soi)
+
+Le dépôt contient un fichier `render.yaml`. Sur https://dashboard.render.com :
+**New > Blueprint**, choisir ce dépôt, puis saisir le code animateur voulu dans
+le champ `QUIZ_CODE_ANIMATEUR`. Render donne ensuite une adresse en
+`https://….onrender.com` : les joueurs l'ouvrent telle quelle, l'animateur y
+ajoute `/animateur`.
+
+Avec l'offre gratuite, le service s'endort après 15 minutes sans visite : le
+premier accès suivant prend environ une minute, et la partie en cours est
+perdue. Ouvrir la page animateur quelques minutes avant la soirée suffit.
 
 ## Déroulement d'une partie
 

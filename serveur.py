@@ -7,6 +7,7 @@ Réglages par variables d'environnement :
   QUIZ_PORT              port d'écoute (défaut 8000 ; à défaut, PORT est lu aussi)
   QUIZ_CODE_ANIMATEUR    code de l'animateur (généré au démarrage si absent)
   QUIZ_ADRESSE_PUBLIQUE  adresse publique affichée (ex. https://quiz.exemple.fr)
+                         (sur Render, RENDER_EXTERNAL_URL est repris tout seul)
   QUIZ_QUESTIONS         chemin du fichier de questions (défaut questions.json)
 """
 import hmac
@@ -472,7 +473,8 @@ def main():
     except OSError as e:
         sys.exit("Impossible d'écouter sur %s:%d : %s" % (hote, port, e))
 
-    adresse = os.environ.get("QUIZ_ADRESSE_PUBLIQUE", "").strip().rstrip("/")
+    adresse = (os.environ.get("QUIZ_ADRESSE_PUBLIQUE")
+               or os.environ.get("RENDER_EXTERNAL_URL") or "").strip().rstrip("/")
     if not adresse:
         visible = adresse_locale() if hote in ("0.0.0.0", "*", "::") else hote
         adresse = "http://%s:%d" % (visible, port)

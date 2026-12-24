@@ -1,0 +1,13 @@
+# Déploiement sur Render (https://render.com) : New > Blueprint, puis choisir ce dépôt.
+services:
+  - type: web
+    name: quiz-local
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: python3 --version   # rien à installer : aucune dépendance
+    startCommand: python3 serveur.py
+    healthCheckPath: /api/infos
+    envVars:
+      - key: QUIZ_CODE_ANIMATEUR
+        sync: false                   # Render demande la valeur à la création
