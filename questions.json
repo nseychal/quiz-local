@@ -1,0 +1,63 @@
+[
+  {
+    "question": "Quelle est la capitale de l'Australie ?",
+    "choix": ["Sydney", "Melbourne", "Canberra", "Perth"],
+    "bonne": 3
+  },
+  {
+    "question": "Combien de côtés possède un hexagone ?",
+    "choix": ["5", "6", "7", "8"],
+    "bonne": 2
+  },
+  {
+    "question": "Qui a peint La Joconde ?",
+    "choix": ["Michel-Ange", "Léonard de Vinci", "Raphaël", "Botticelli"],
+    "bonne": 2
+  },
+  {
+    "question": "Quelle planète est la plus proche du Soleil ?",
+    "choix": ["Vénus", "Mars", "Mercure", "La Terre"],
+    "bonne": 3
+  },
+  {
+    "question": "En quelle année a eu lieu la prise de la Bastille ?",
+    "choix": ["1769", "1789", "1799", "1815"],
+    "bonne": 2
+  },
+  {
+    "question": "Quel est le symbole chimique de l'or ?",
+    "choix": ["Or", "Ag", "Au", "Go"],
+    "bonne": 3
+  },
+  {
+    "question": "Quel est le plus long fleuve de France métropolitaine ?",
+    "choix": ["La Seine", "Le Rhône", "La Loire", "La Garonne"],
+    "bonne": 3
+  },
+  {
+    "question": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
+    "choix": ["9", "10", "11", "12"],
+    "bonne": 3
+  },
+  {
+    "question": "Quel est l'océan le plus vaste ?",
+    "choix": ["L'Atlantique", "L'océan Indien", "L'Arctique", "Le Pacifique"],
+    "bonne": 4
+  },
+  {
+    "question": "Qui a écrit « Les Misérables » ?",
+    "choix": ["Émile Zola", "Victor Hugo", "Honoré de Balzac", "Gustave Flaubert"],
+    "bonne": 2
+  },
+  {
+    "question": "Combien font 7 × 8 ?",
+    "choix": ["54", "56", "58", "64"],
+    "bonne": 2,
+    "duree": 10
+  },
+  {
+    "question": "Quel est l'animal terrestre le plus rapide à la course ?",
+    "choix": ["Le lion", "Le guépard", "L'antilope", "Le lévrier"],
+    "bonne": 2
+  }
+]

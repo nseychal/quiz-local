@@ -1,0 +1,193 @@
+:root {
+  --fond: #141a2e;
+  --carte: #1f2743;
+  --bord: #313c63;
+  --texte: #f2f4fb;
+  --discret: #a4adcb;
+  --accent: #ffc83d;
+  --accent-texte: #1b1b1b;
+  --juste: #37c978;
+  --faux: #ff6b6b;
+  --c0: #e5484d;
+  --c1: #3b82f6;
+  --c2: #e2a50c;
+  --c3: #2fa66a;
+  --c4: #9b5de5;
+  --c5: #14a3a8;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 16px;
+  background: var(--fond);
+  color: var(--texte);
+  font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.2; }
+h1 { font-size: 1.7rem; }
+h3 { font-size: 1rem; color: var(--discret); text-transform: uppercase; letter-spacing: .05em; }
+p { margin: 0 0 12px; }
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 560px;
+}
+
+.discret { color: var(--discret); font-size: .95rem; }
+.attente { color: var(--accent); font-weight: 600; }
+.erreur { color: var(--faux); min-height: 1.4em; margin: 10px 0 0; }
+
+/* Formulaires */
+form { display: grid; gap: 12px; }
+label { font-weight: 600; }
+input {
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  color: var(--texte);
+  background: var(--fond);
+  border: 2px solid var(--bord);
+  border-radius: 12px;
+}
+input:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; color: inherit; }
+button:disabled { cursor: default; }
+.principal, .secondaire { padding: 14px 22px; font-weight: 700; font-size: 1.05rem; }
+.principal { background: var(--accent); color: var(--accent-texte); }
+.principal:disabled { opacity: .45; }
+.secondaire { background: transparent; border: 2px solid var(--bord); }
+.discret-bouton { background: none; color: var(--discret); text-decoration: underline; padding: 8px 0; margin-top: 12px; }
+.petit { background: none; color: var(--discret); padding: 0 8px; font-size: 1.2rem; line-height: 1; }
+.petit:hover { color: var(--faux); }
+
+/* Bandeau du joueur */
+.bandeau {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--bord);
+  font-weight: 700;
+}
+.bandeau .score { color: var(--accent); white-space: nowrap; }
+.pseudo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* Minuteur */
+.minuteur { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.minuteur-fond { flex: 1; height: 10px; background: var(--fond); border-radius: 5px; overflow: hidden; }
+.minuteur-barre { height: 100%; width: 100%; background: var(--accent); border-radius: 5px; transition: width .1s linear; }
+.minuteur-barre.presse { background: var(--faux); }
+.minuteur-texte { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* Question et choix */
+.enonce { font-size: 1.35rem; margin-bottom: 16px; }
+.choix { display: grid; gap: 10px; margin-bottom: 16px; }
+.choix-bouton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-align: left;
+  border: 3px solid transparent;
+}
+.c0 { background: var(--c0); }
+.c1 { background: var(--c1); }
+.c2 { background: var(--c2); }
+.c3 { background: var(--c3); }
+.c4 { background: var(--c4); }
+.c5 { background: var(--c5); }
+.lettre {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .28);
+  font-weight: 800;
+}
+.compte { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+button.choix-bouton:disabled { opacity: .4; }
+button.choix-bouton.choisi:disabled { opacity: 1; }
+.choix-bouton.choisi { border-color: #fff; }
+.choix-bouton.eteint { opacity: .35; }
+.choix-bouton.bonne { box-shadow: 0 0 0 3px var(--juste); }
+.choix-bouton.bonne::after { content: "✓"; margin-left: 10px; font-weight: 800; }
+.choix-bouton.bonne .compte + *::after { content: none; }
+
+.verdict { font-size: 1.25rem; font-weight: 800; }
+.verdict.juste { color: var(--juste); }
+.verdict.faux { color: var(--faux); }
+
+/* Classement */
+.classement { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.classement li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--fond);
+  border-radius: 10px;
+}
+.classement li.moi { outline: 2px solid var(--accent); }
+.classement .rang { flex: none; width: 1.8em; font-weight: 800; color: var(--accent); }
+.classement .pseudo { flex: 1; }
+.classement .score { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--discret); }
+
+/* Écran de l'animateur */
+.plateau { display: grid; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.plateau .carte { max-width: none; margin: 0; width: 100%; }
+.scene h1 { font-size: 2rem; }
+.adresse {
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  font-weight: 800;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.joueurs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.joueurs li { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.joueurs li.absent { opacity: .45; }
+.joueurs .pseudo { flex: 1; }
+.joueurs .score { color: var(--discret); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pastille { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bord); }
+.pastille.ok { background: var(--juste); }
+
+@media (min-width: 860px) {
+  .plateau { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .page-animateur .enonce { font-size: 1.9rem; }
+  .page-animateur .choix { grid-template-columns: 1fr 1fr; }
+  .page-animateur .choix-bouton { font-size: 1.25rem; min-height: 76px; }
+}
+
+.reseau {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--faux);
+  color: #1b1b1b;
+  font-weight: 700;
+  border-radius: 999px;
+  max-width: calc(100% - 32px);
+}
